@@ -47,7 +47,12 @@ jobs:
      - name: install vercel ci
        run: npm install --global vercel
 
-     - name: deploy on vercel
-       run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_SECRET}}"  
+     - name: pull vercel project settings
+       run: vercel pull --yes --environment=production --token="${{secrets.VERCEL_SECRET}}"
 
-   
+     - name: build vercel output
+       run: vercel build --prod --token="${{secrets.VERCEL_SECRET}}"
+
+     - name: deploy on vercel
+       run: vercel deploy --prebuilt --prod --yes --token="${{secrets.VERCEL_SECRET}}"
+
