@@ -13,10 +13,18 @@ jobs:
 
      - name: checkout
        uses: actions/checkout@v4
+
+     - name: setup node.js
+       uses: actions/setup-node@v4
        with: 
          node-version: 22
-         cache: npm
+         cache: npm  
+     
      - name: install dependency
-       run: npm ci      
+       run: npm ci    
+
+     - name: run ESLint in app
+       run: npm run lint  
+               
      - name: make react-build
        run: npm run build
