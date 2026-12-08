@@ -38,17 +38,17 @@ jobs:
             name: react-build
             path: dist/
             retention-days: 7   
-    deploy-job:
-       needs: [first-job]
-       runs-on: ubuntu-latest
-       steps:
+  deploy-job:
+    needs: [first-job]
+    runs-on: ubuntu-latest
+    steps:
 
-        - name: chekout
-          uses: actions/checkout@v4
+      - name: chekout
+        uses: actions/checkout@v4
 
-        - name: install vercel ci
-          run: npm install --global vercel
+      - name: install vercel ci
+        run: npm install --global vercel
 
-        - name: deploy on vercel
-          run: vercel --prod --yes --token="${{secrets.VERCEL_SECRET}}"  
+      - name: deploy on vercel
+        run: vercel --prod --yes --token="${{secrets.VERCEL_SECRET}}"  
    
