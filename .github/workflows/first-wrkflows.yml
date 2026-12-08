@@ -1,6 +1,9 @@
 name: my-first-react-workflows
 on: 
   push:
+  pull_request:
+    branches:
+      - main  
   workflow_dispatch:
 
 jobs:
