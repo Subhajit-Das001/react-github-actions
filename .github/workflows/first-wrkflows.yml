@@ -9,6 +9,11 @@ on:
 jobs:
   first-job:
     runs-on: ubuntu-latest
+
+    env: 
+       VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
+       VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}" 
+
     steps:
 
      - name: checkout
@@ -38,17 +43,11 @@ jobs:
             name: react-build
             path: dist/
             retention-days: 7   
-  deploy-job:
-    needs: [first-job]
-    runs-on: ubuntu-latest
-    steps:
+ 
+     - name: install vercel ci
+       run: npm install --global vercel
 
-      - name: chekout
-        uses: actions/checkout@v4
+     - name: deploy on vercel
+       run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_SECRET}}"  
 
-      - name: install vercel ci
-        run: npm install --global vercel
-
-      - name: deploy on vercel
-        run: vercel --prod --yes --token="${{secrets.VERCEL_SECRET}}"  
    
